@@ -1,0 +1,30 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-01-27T12:00:00+00:00",
+  "id": "laravel-setup-codelab",
+  "duration": 30,
+  "title": "Laravel Installation and Setup: Your First Laravel Application",
+  "summary": "Learn how to install PHP, Composer, and Laravel, then create your first Laravel application with a 'Hello Laravel' page",
+  "source": "laravel-setup.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "codelab",
+    "php",
+    "laravel",
+    "web-development"
+  ],
+  "tags": [
+    "web",
+    "php",
+    "laravel",
+    "backend"
+  ],
+  "feedback": "https://github.com/your-repo",
+  "url": "laravel-setup-codelab"
+}

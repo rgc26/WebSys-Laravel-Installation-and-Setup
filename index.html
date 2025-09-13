@@ -1,0 +1,390 @@
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Laravel Installation and Setup: Your First Laravel Application</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     #done, #arrow-back {
+        display: none !important;
+      }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="laravel-setup-codelab"
+                  title="Laravel Installation and Setup: Your First Laravel Application"
+                  environment="web"
+                  feedback-link="https://github.com/your-repo">
+    
+      <google-codelab-step label="Overview" duration="2">
+        <p>Welcome to this comprehensive Laravel setup tutorial! In this codelab, you'll learn how to install PHP, Composer, and Laravel, then create your first Laravel application with a working "Hello Laravel" page.</p>
+<p>Laravel is a powerful PHP framework that makes web development elegant and enjoyable. By the end of this tutorial, you'll have a solid foundation to start building web applications with Laravel.</p>
+<p><strong>What you'll learn:</strong></p>
+<ul>
+<li>How to install PHP (version 8.1 or higher)</li>
+<li>How to install Composer (PHP dependency manager)</li>
+<li>How to create a new Laravel project</li>
+<li>Understanding Laravel's file structure</li>
+<li>Creating controllers, views, and routes</li>
+<li>Building your first "Hello Laravel" page</li>
+</ul>
+<p><strong>Prerequisites:</strong></p>
+<ul>
+<li>Basic knowledge of PHP (helpful but not required)</li>
+<li>Command line/terminal access</li>
+<li>Text editor (VS Code, Sublime Text, etc.)</li>
+</ul>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Install PHP" duration="5">
+        <p>Laravel requires PHP 8.1 or higher. Let's install PHP on your system.</p>
+<h2 is-upgraded>Windows Installation</h2>
+<p>For Windows, you have two main options:</p>
+<ol type="1">
+<li><strong>XAMPP (Recommended for beginners)</strong>: Download from <a href="https://www.apachefriends.org/" target="_blank">https://www.apachefriends.org/</a></li>
+<li><strong>Direct PHP installation</strong>: Download from <a href="https://www.php.net/downloads.php" target="_blank">https://www.php.net/downloads.php</a></li>
+</ol>
+<p>XAMPP includes PHP, Apache, and MySQL in one package, making it easier to get started.</p>
+<h2 is-upgraded>macOS Installation</h2>
+<p>Use Homebrew to install PHP:</p>
+<p><strong>macOS Installation Commands:</strong></p>
+<p>Copy and paste these commands one by one:</p>
+<p><code># Install Homebrew if you don't have it</code></p>
+<p><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></p>
+<p><code># Install PHP</code></p>
+<p><code>brew install php</code></p>
+<h2 is-upgraded>Linux Installation</h2>
+<p>Install PHP and required extensions:</p>
+<p><strong>Linux Installation Commands:</strong></p>
+<p>Copy and paste these commands one by one:</p>
+<p><code>sudo apt update</code></p>
+<p><code>sudo apt install php php-cli php-fpm php-json php-common php-mysql php-zip php-gd php-mbstring php-curl php-xml php-pear php-bcmath</code></p>
+<h2 is-upgraded>Verify PHP Installation</h2>
+<p>Open your terminal/command prompt and verify PHP is installed:</p>
+<p><strong>Verify PHP Installation:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>php --version</code></p>
+<p>👁️ You should see PHP version 8.1 or higher. If you see an error, make sure PHP is added to your system PATH.</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Install Composer" duration="3">
+        <p>Composer is PHP's dependency manager. It's essential for Laravel development as it manages all the packages and dependencies your project needs.</p>
+<h2 is-upgraded>Download and Install Composer</h2>
+<p>Go to <a href="https://getcomposer.org/download/" target="_blank">https://getcomposer.org/download/</a> and follow the installation instructions for your operating system.</p>
+<h2 is-upgraded>Windows Installation</h2>
+<p>Download and run the Composer-Setup.exe installer from the official website.</p>
+<h2 is-upgraded>macOS/Linux Installation</h2>
+<p>Use the command line installer:</p>
+<p><strong>macOS/Linux Installation Commands:</strong></p>
+<p>Copy and paste these commands one by one:</p>
+<p><code># Download and install Composer</code></p>
+<p><code>curl -sS https://getcomposer.org/installer | php</code></p>
+<p><code>sudo mv composer.phar /usr/local/bin/composer</code></p>
+<h2 is-upgraded>Verify Composer Installation</h2>
+<p>Test that Composer is working correctly:</p>
+<p><strong>Verify Composer Installation:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>composer --version</code></p>
+<p>👁️ You should see Composer version information. If you get a "command not found" error, make sure Composer is in your system PATH.</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Install Node.js (Optional)" duration="2">
+        <p>While not strictly required for basic Laravel development, Node.js is recommended for frontend asset compilation and modern development workflows.</p>
+<h2 is-upgraded>Download Node.js</h2>
+<p>Visit <a href="https://nodejs.org/" target="_blank">https://nodejs.org/</a> and download the LTS (Long Term Support) version.</p>
+<h2 is-upgraded>Verify Node.js Installation</h2>
+<p>After installation, verify it's working:</p>
+<p><strong>Verify Node.js Installation:</strong></p>
+<p>Run these commands in your terminal:</p>
+<p><code>node --version</code></p>
+<p><code>npm --version</code></p>
+<p>Negative : Don't worry if you skip this step for now. You can always install Node.js later when you need to work with frontend assets.</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create Your First Laravel Project" duration="5">
+        <p>Now that we have PHP and Composer installed, let's create our first Laravel project!</p>
+<h2 is-upgraded>Create Laravel Project</h2>
+<p>Use Composer to create a new Laravel project:</p>
+<p><strong>Create Laravel Project:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>composer create-project laravel/laravel my-first-laravel-app</code></p>
+<p><strong>Syntax Explanation:</strong></p>
+<ul>
+<li><code>composer</code>: The PHP dependency manager</li>
+<li><code>create-project</code>: Command to create a new project from a package</li>
+<li><code>laravel/laravel</code>: The Laravel framework package</li>
+<li><code>my-first-laravel-app</code>: Your project name (you can change this)</li>
+</ul>
+<p>This command will download Laravel and all its dependencies. It may take a few minutes to complete.</p>
+<h2 is-upgraded>Navigate to Project Directory</h2>
+<p>Move into your new project directory:</p>
+<p><strong>Navigate to Project Directory:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>cd my-first-laravel-app</code></p>
+<h2 is-upgraded>Start the Development Server</h2>
+<p>Laravel comes with a built-in development server. Start it with:</p>
+<p><strong>Start the Development Server:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>php artisan serve</code></p>
+<p><strong>Syntax Explanation:</strong></p>
+<ul>
+<li><code>php artisan</code>: Laravel's command-line interface</li>
+<li><code>serve</code>: Command to start the built-in development server</li>
+</ul>
+<p>👁️ Your Laravel application should now be running at <a href="http://localhost:8000" target="_blank">http://localhost:8000</a>. Open this URL in your browser to see the default Laravel welcome page!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Understanding Laravel File Structure" duration="5">
+        <p>Let's explore the key directories and files in your Laravel project to understand how everything is organized.</p>
+<h2 is-upgraded>Project Structure Overview</h2>
+<p>Your Laravel project follows a well-organized structure. Here are the key directories:</p>
+<pre><code language="language-text" class="language-text">my-first-laravel-app/
+├── app/                    # Core application code
+│   ├── Http/
+│   │   ├── Controllers/    # Handle HTTP requests
+│   │   └── Middleware/     # Filter HTTP requests
+│   ├── Models/            # Database models (Eloquent ORM)
+│   └── Providers/         # Service providers
+├── bootstrap/             # Framework bootstrap files
+├── config/               # Configuration files
+├── database/             # Database migrations, factories, seeds
+│   ├── migrations/       # Database schema changes
+│   └── seeders/         # Sample data
+├── public/              # Web server document root
+│   └── index.php        # Entry point for all requests
+├── resources/           # Views, raw assets
+│   ├── views/          # Blade templates
+│   └── css/            # CSS files
+├── routes/              # Route definitions
+│   └── web.php         # Web routes
+├── storage/             # Logs, cache, uploaded files
+├── vendor/              # Composer dependencies
+├── .env                 # Environment configuration
+├── artisan             # Command-line interface
+└── composer.json       # PHP dependencies
+</code></pre>
+<h2 is-upgraded>Key Files Explained</h2>
+<ul>
+<li><strong>.env</strong>: Environment variables (database config, app key, etc.)</li>
+<li><strong>routes/web.php</strong>: Define web routes (URLs your app responds to)</li>
+<li><strong>app/Http/Controllers/</strong>: Contains controller classes</li>
+<li><strong>resources/views/</strong>: Contains Blade template files</li>
+<li><strong>public/index.php</strong>: Entry point that bootstraps Laravel</li>
+</ul>
+<p>👁️ Don't worry about understanding everything right now. We'll work with the most important parts in the next steps!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create Your First Controller" duration="3">
+        <p>Now let's create a controller to handle our "Hello Laravel" page. Controllers organize the logic of your application.</p>
+<h2 is-upgraded>Generate a Controller</h2>
+<p>Laravel provides Artisan commands to generate boilerplate code. Create a new controller:</p>
+<p><strong>Generate a Controller:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>php artisan make:controller HelloController</code></p>
+<p><strong>Syntax Explanation:</strong></p>
+<ul>
+<li><code>make:controller</code>: Artisan command to generate a controller</li>
+<li><code>HelloController</code>: Name of the controller class</li>
+</ul>
+<p>This creates a new file at <code>app/Http/Controllers/HelloController.php</code></p>
+<h2 is-upgraded>Edit the Controller</h2>
+<p>Open <code>app/Http/Controllers/HelloController.php</code> and replace its contents with the following code:</p>
+<p><strong>Complete HelloController.php Code:</strong></p>
+<p>Copy and paste this entire code into your HelloController.php file:</p>
+<p><code>&lt;?php</code></p>
+<p><code>namespace App\Http\Controllers;</code></p>
+<p><code>use Illuminate\Http\Request;</code></p>
+<p><code>class HelloController extends Controller</code></p>
+<p><code>{</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;public function index()</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;{</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return view('hello', ['message' => 'Hello Laravel!']);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;}</code></p>
+<p><code>}</code></p>
+<p><strong>Syntax Explanation:</strong></p>
+<ul>
+<li><code>namespace App\Http\Controllers;</code>: Defines the namespace for organization</li>
+<li><code>extends Controller</code>: Inherits from base Controller class</li>
+<li><code>return view('hello', [...]);</code>: Returns a view template with data</li>
+<li>Array syntax passes variables to the view</li>
+</ul>
+<p>👁️ This controller method will display a "hello" view and pass a message variable to it.</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create Your First View" duration="4">
+        <p>Views handle the presentation layer of your application. In Laravel, views are typically written using the Blade templating engine.</p>
+<h2 is-upgraded>Create the View File</h2>
+<p>Create a new file at <code>resources/views/hello.blade.php</code>:</p>
+<h3 is-upgraded>Step 1: Create the CSS File</h3>
+<p>First, let's create a separate CSS file for better organization. Create a new file at <code>public/css/hello.css</code>:</p>
+<p><strong>Create CSS File:</strong></p>
+<p>Create <code>public/css/hello.css</code> and copy this CSS code:</p>
+<p><code>body { </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;font-family: Arial, sans-serif; </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;text-align: center; </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin-top: 50px; </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;color: white;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;min-height: 100vh;</code></p>
+<p><code>}</code></p>
+<p><code>.container { </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;max-width: 600px; </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin: 0 auto; </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;padding: 40px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;background: rgba(255, 255, 255, 0.1);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;border-radius: 15px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;backdrop-filter: blur(10px);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);</code></p>
+<p><code>}</code></p>
+<p><code>h1 { </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;color: #fff; </code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;font-size: 3em;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin-bottom: 20px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;text-shadow: 2px 2px 4px rgba(0,0,0,0.3);</code></p>
+<p><code>}</code></p>
+<p><code>p {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;font-size: 1.2em;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin: 15px 0;</code></p>
+<p><code>}</code></p>
+<p><code>.time {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;background: rgba(255, 255, 255, 0.2);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;padding: 10px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;border-radius: 5px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin-top: 20px;</code></p>
+<p><code>}</code></p>
+
+<h3 is-upgraded>Step 2: Create the HTML Template</h3>
+<p>Now create the Blade template file at <code>resources/views/hello.blade.php</code>:</p>
+<p><strong>Create HTML Template:</strong></p>
+<p>Create <code>resources/views/hello.blade.php</code> and copy this HTML code:</p>
+<p><code>&lt;!DOCTYPE html&gt;</code></p>
+<p><code>&lt;html&gt;</code></p>
+<p><code>&lt;head&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;My First Laravel App&lt;/title&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;link rel="stylesheet" href="{{ asset('css/hello.css') }}"&gt;</code></p>
+<p><code>&lt;/head&gt;</code></p>
+<p><code>&lt;body&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="container"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;{{ $message }}&lt;/h1&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Welcome to Laravel development!&lt;/p&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;You've successfully created your first Laravel application.&lt;/p&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="time"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Current time: {{ date('Y-m-d H:i:s') }}&lt;/p&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&lt;/body&gt;</code></p>
+<p><code>&lt;/html&gt;</code></p>
+<p><strong>Syntax Explanation:</strong></p>
+<ul>
+<li><code>.blade.php</code>: Laravel's templating engine extension</li>
+<li><code>{{ asset('css/hello.css') }}</code>: Laravel helper to generate proper asset URLs</li>
+<li><code>{{ $message }}</code>: Blade syntax to echo variables safely</li>
+<li><code>{{ date('Y-m-d H:i:s') }}</code>: Execute PHP functions in templates</li>
+</ul>
+<p><strong>Why Separate CSS?</strong></p>
+<ul>
+<li>Better code organization and maintainability</li>
+<li>Easier to modify styles without touching HTML</li>
+<li>Follows web development best practices</li>
+<li>CSS can be cached by browsers for better performance</li>
+</ul>
+<p>👁️ This creates a beautiful, styled page that will display our message and current time!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create Your First Route" duration="3">
+        <p>Routes define the URLs that your application responds to. Let's create a route that connects our controller to a URL.</p>
+<h2 is-upgraded>Add a Route</h2>
+<p>Open <code>routes/web.php</code> and add this route at the end of the file:</p>
+<p><strong>Add a Route:</strong></p>
+<p>Open <code>routes/web.php</code> and add this route at the end of the file:</p>
+<p><code>&lt;?php</code></p>
+<p><code>use Illuminate\Support\Facades\Route;</code></p>
+<p><code>use App\Http\Controllers\HelloController;</code></p>
+<p><code>Route::get('/', function () {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;return view('welcome');</code></p>
+<p><code>});</code></p>
+<p><code>// Add this new route</code></p>
+<p><code>Route::get('/hello', [HelloController::class, 'index']);</code></p>
+<p><strong>Syntax Explanation:</strong></p>
+<ul>
+<li><code>Route::get('/hello', [...]);</code>: Defines a GET route for URL /hello</li>
+<li><code>[HelloController::class, 'index']</code>: Array syntax specifying controller and method</li>
+<li>First element: Controller class</li>
+<li>Second element: Method name to call</li>
+</ul>
+<h2 is-upgraded>Test Your Application</h2>
+<p>Make sure your development server is still running:</p>
+<p><strong>Test Your Application:</strong></p>
+<p>Make sure your development server is still running:</p>
+<p><code>php artisan serve</code></p>
+<p>Now visit <a href="http://localhost:8000/hello" target="_blank">http://localhost:8000/hello</a> in your browser.</p>
+<p>👁️ You should see your beautiful "Hello Laravel!" page with styling and the current timestamp!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Congratulations!" duration="2">
+        <h2 is-upgraded>What You've Accomplished</h2>
+<p>Congratulations! You've successfully:</p>
+<ul>
+<li>Installed PHP 8.1+ and Composer</li>
+<li>Created your first Laravel project</li>
+<li>Understood Laravel's file structure</li>
+<li>Created a controller to handle logic</li>
+<li>Built a view template with Blade syntax</li>
+<li>Defined a route to connect URLs to controllers</li>
+<li>Created a working "Hello Laravel" page</li>
+</ul>
+<h2 is-upgraded>Key Concepts Learned</h2>
+<ul>
+<li><strong>MVC Pattern</strong>: Laravel follows Model-View-Controller architecture</li>
+<li><strong>Artisan Commands</strong>: Laravel's command-line interface for generating code</li>
+<li><strong>Blade Templates</strong>: Laravel's powerful templating engine</li>
+<li><strong>Routes</strong>: How to map URLs to controller methods</li>
+<li><strong>Controllers</strong>: Handle business logic and return responses</li>
+<li><strong>Views</strong>: Handle presentation and user interface</li>
+</ul>
+<h2 is-upgraded>Next Steps</h2>
+<p>Now that you have a working Laravel application, consider exploring:</p>
+<ul>
+<li>Database integration with Eloquent ORM</li>
+<li>User authentication and authorization</li>
+<li>API development with Laravel</li>
+<li>Frontend integration with Vue.js or React</li>
+<li>Deployment to production servers</li>
+</ul>
+<p>👁️ You now have a solid foundation to start building amazing web applications with Laravel!</p>
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
